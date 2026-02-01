@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZCODEX-TOOLS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonts: Space Grotesk (Default), Cinzel (Epic), Permanent Marker (Rock), Pacifico (Vibe), Inter (Clean), Roboto Slab (Classic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;700&family=Pacifico&family=Permanent+Marker&family=Roboto+Slab:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Space Grotesk"', 'sans-serif'],
+              cinzel: ['"Cinzel"', 'serif'],
+              marker: ['"Permanent Marker"', 'cursive'],
+              pacifico: ['"Pacifico"', 'cursive'],
+              inter: ['"Inter"', 'sans-serif'],
+              roboto: ['"Roboto Slab"', 'serif'],
+            },
+            colors: {
+              glass: {
+                100: 'rgba(255, 255, 255, 0.05)',
+                200: 'rgba(255, 255, 255, 0.1)',
+                300: 'rgba(255, 255, 255, 0.2)',
+              }
+            },
+            animation: {
+              'blob': 'blob 7s infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'shine': 'shine 3s linear infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              shine: {
+                '0%': { backgroundPosition: '200% center' },
+                '100%': { backgroundPosition: '-200% center' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background: radial-gradient(circle at top left, #1a1a23, #050507);
+        color: #e5e7eb;
+        min-height: 100vh;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      .glass-input {
+        background: rgba(15, 15, 20, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+      .glass-input:focus {
+        border-color: rgba(168, 85, 247, 0.5);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+      }
+      
+      /* Ensure select options are readable in all browsers */
+      select.glass-input option {
+        background-color: #12121a;
+        color: white;
+      }
+
+      /* Custom Scrollbar Styles */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1); 
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15); 
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.25); 
+      }
+
+      /* Button Animations */
+      @keyframes border-glow-translate {
+        0% { transform: translateX(-10%); }
+        100% { transform: translateX(10%); }
+      }
+      @keyframes border-glow-scale {
+        0% { transform: scale(1) translateX(-50%); }
+        100% { transform: scale(1.2) translateX(-50%); }
+      }
+      @keyframes star-rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes star-shine {
+        0% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.8); }
+        50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+        100% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.8); }
+      }
+
+      /* Custom Loader from Uiverse.io by asgardOP */
+      .loader {
+        width: 5px;
+        margin-left: 3px;
+        height: 35px;
+        border-top-left-radius: 1px;
+        border-top-right-radius: 1px;
+        background-color: rgb(53, 235, 29);
+        position: relative;
+      }
+
+      .l1 { animation: l1 1s 0s infinite ease; }
+      .l2 { animation: l1 1s 0.1s infinite ease; }
+      .l3 { animation: l1 1s 0.2s infinite ease; }
+      .l4 { animation: l1 1s 0.3s infinite ease; }
+      .l5 { animation: l1 1s 0.4s infinite ease; }
+      .l6 { animation: l1 1s 0.5s infinite ease; }
+      .l7 { animation: l1 1s 0.6s infinite ease; }
+
+      @keyframes l1 {
+        0% { height: 35px; }
+        50% { height: 5px; background-color: rgba(0, 190, 16, 0); }
+        100% { height: 35px; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.87.1",
+    "mp4-muxer": "https://esm.sh/mp4-muxer@5.1.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

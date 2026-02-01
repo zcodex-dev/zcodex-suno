@@ -1,0 +1,5 @@
+{
+  "name": "ZCODEX-SUNO-PROMPT",
+  "description": "A ZCODEX-themed prompt generator for Suno.ai, creating complex style prompts and lyric structures from simple ideas.",
+  "requestFramePermissions": []
+}
