@@ -258,6 +258,31 @@
         50% { height: 5px; background-color: rgba(0, 190, 16, 0); }
         100% { height: 35px; }
       }
+
+      /* Animated Gradient Text classes */
+      .animated-gradient-text {
+        background-image: linear-gradient(to right, #ffffff, #c084fc, #ec4899, #a855f7, #60a5fa, #ffffff);
+        background-size: 300% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: textShine 5s linear infinite;
+      }
+      body.light .animated-gradient-text {
+        background-image: linear-gradient(to right, #111827, #6b21a8, #db2777, #7e22ce, #2563eb, #111827) !important;
+        background-size: 300% auto;
+      }
+      @keyframes textShine {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
     </style>
   <script type="importmap">
 {

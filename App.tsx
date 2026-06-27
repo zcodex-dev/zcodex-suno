@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Wand2, Copy, Zap, FileText, Loader2, Music, Palette, SlidersHorizontal, Youtube, Disc, Key, ExternalLink, Settings, History, Trash2, X, Search, Clock, Save, ShieldAlert, CheckCircle2, Sun, Moon } from 'lucide-react';
+import { Sparkles, Wand2, Copy, Zap, FileText, Loader2, Music, Palette, SlidersHorizontal, Youtube, Disc, Key, ExternalLink, Settings, History, Trash2, X, Search, Clock, Save, ShieldAlert, CheckCircle2, Sun, Moon, Send } from 'lucide-react';
 import { GenreType, getGenreList } from './constants';
 import { generatePrompt, enhanceIdea, generateVariation } from './services/promptService';
 import { getSavedPrompts, savePromptToLocal, deletePromptFromLocal, SavedPrompt } from './services/localService';
 import { safeStorage } from './services/storageHelper';
 import { motion, AnimatePresence } from 'motion/react';
 
-// Obfuscated key construction to prevent security scanner flags while keeping it "built-in"
-const PART_A = "AIzaSy";
-const PART_B = "AteSlhT7oHod8oKDbtQ9lGsfyB2yWJFGI";
-const BUILT_IN_KEY = PART_A + PART_B;
+
 
 interface MoodOption {
   id: string;
@@ -72,7 +69,8 @@ const LANGUAGE_OPTIONS: LanguageOption[] = [
   { id: 'Chinese', name: '中文' },
   { id: 'Russian', name: 'Русский' },
   { id: 'Vietnamese', name: 'Tiếng Việt' },
-  { id: 'Arabic', name: 'العربية' }
+  { id: 'Arabic', name: 'العربية' },
+  { id: 'Khmer', name: 'Khmer' }
 ];
 
 const getModifiedStyle = (baseStyle: string, isActive: boolean, activeMood: string): string => {
@@ -102,15 +100,11 @@ const App: React.FC = () => {
   // Get genres from constants
   const genres = getGenreList();
 
-  // Initialize API Key: Check safeStorage, otherwise use Built-In Key
+  // Initialize API Key: Check safeStorage
   useEffect(() => {
     const storedKey = safeStorage.getItem('gemini_api_key');
     if (storedKey) {
       setApiKeyInput(storedKey);
-    } else {
-      // "We build in" -> Set the default key immediately
-      setApiKeyInput(BUILT_IN_KEY);
-      safeStorage.setItem('gemini_api_key', BUILT_IN_KEY);
     }
   }, []);
 
@@ -199,9 +193,9 @@ const App: React.FC = () => {
   const saveSettingsModal = () => {
     const cleanKey = settingsModalKey.trim();
     if (!cleanKey) {
-      alert("API Key can't be empty. Reverting to the default high-performance engine key.");
-      setApiKeyInput(BUILT_IN_KEY);
-      safeStorage.setItem('gemini_api_key', BUILT_IN_KEY);
+      alert("A Google Gemini API key is strictly required to run generations.");
+      setApiKeyInput('');
+      safeStorage.removeItem('gemini_api_key');
     } else {
       setApiKeyInput(cleanKey);
       safeStorage.setItem('gemini_api_key', cleanKey);
@@ -379,8 +373,8 @@ const App: React.FC = () => {
       <div className="max-w-[1400px] mx-auto w-full px-4 md:px-8 py-6 flex-grow flex flex-col relative z-10">
         <header className="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
           <div className="flex flex-col">
-            <h1 className="text-3xl font-black tracking-tighter uppercase italic bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-300 to-gray-600">ZCODEX PROMPT ENGINE</h1>
-            <span className="text-[10px] font-bold tracking-[0.4em] text-purple-500 uppercase opacity-70">Neural Creative Interface v10.1</span>
+            <h1 className="text-3xl font-black tracking-tighter uppercase animated-gradient-text">CAMBO SHARING</h1>
+            <span className="text-[10px] font-bold tracking-[0.4em] text-purple-500 uppercase opacity-70">Dev by zcodex</span>
           </div>
           
           <div className="flex items-center gap-3">
@@ -429,6 +423,23 @@ const App: React.FC = () => {
         </header>
 
         <main className="flex-grow flex flex-col">
+          {!apiKeyInput && (
+            <div className="mb-6 p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 animate-in slide-in-from-top duration-300">
+              <div className="flex items-center gap-3">
+                <Key className="w-5 h-5 text-amber-500 shrink-0 animate-pulse" />
+                <div>
+                  <h3 className="text-xs font-bold text-amber-500 uppercase tracking-wider">Google Gemini API Key Required</h3>
+                  <p className="text-[10px] text-gray-500 dark:text-gray-400 font-mono mt-0.5">Please configure your personal Gemini API Key in the settings panel to activate prompt and lyric generation.</p>
+                </div>
+              </div>
+              <button 
+                onClick={openSettingsModal}
+                className="px-4 py-2 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-black text-[10px] font-black uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-amber-500/10 cursor-pointer shrink-0"
+              >
+                Configure Key
+              </button>
+            </div>
+          )}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-in fade-in">
             <div className="lg:col-span-5 space-y-6">
               <section className="glass-panel p-8 rounded-3xl space-y-6 shadow-2xl relative">
@@ -857,8 +868,28 @@ const App: React.FC = () => {
           </div>
         </main>
 
-        <footer className="text-center text-[10px] text-gray-700 py-12 uppercase tracking-[0.6em] mt-auto font-black italic">
-          ZCODEX // NEURAL PROMPT CORE // 2025 // SYNC STATUS: NOMINAL
+        <footer className="py-12 mt-auto flex flex-col items-center justify-center gap-4 border-t border-white/5">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-[10px] uppercase tracking-widest font-black italic">
+            <a 
+              href="https://youtube.com/@selacambo2023?sub_confirmation=1" 
+              target="_blank" 
+              rel="noreferrer" 
+              className="text-gray-500 hover:text-red-500 transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <Youtube className="w-3.5 h-3.5" />
+              <span>YouTube Channel</span>
+            </a>
+            <span className="text-gray-800 font-normal">//</span>
+            <a 
+              href="https://t.me/addlist/o9Jo6I0o16tiNWZl" 
+              target="_blank" 
+              rel="noreferrer" 
+              className="text-gray-500 hover:text-sky-400 transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>Join Telegram</span>
+            </a>
+          </div>
         </footer>
       </div>
 
@@ -1078,8 +1109,8 @@ const App: React.FC = () => {
                     placeholder="Enter your API Key (AIzaSy...)" 
                     className="w-full px-4 py-3 rounded-xl glass-input text-xs font-mono tracking-wider text-purple-300"
                   />
-                  <p className="text-[9px] text-gray-500 leading-relaxed font-mono">
-                    By default, the platform runs on our built-in high performance API key. Rest assured, all variables remain strictly secured in the safe-house server environment.
+                  <p className="text-[9px] text-amber-500/80 leading-relaxed font-mono">
+                    A Google Gemini API key is required to generate lyrics and prompt parameters. All API calls are executed client-to-server and never stored externally.
                   </p>
                 </div>
 
@@ -1109,11 +1140,11 @@ const App: React.FC = () => {
               <div className="border-t border-white/5 pt-4 flex items-center justify-between">
                 <button
                   onClick={() => {
-                    setSettingsModalKey(BUILT_IN_KEY);
+                    setSettingsModalKey('');
                   }}
-                  className="px-3.5 py-2 bg-white/5 hover:bg-white/10 active:bg-white/15 border border-white/10 rounded-xl text-[10px] text-gray-400 hover:text-white font-bold uppercase tracking-wider transition-all"
+                  className="px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 active:bg-red-500/30 border border-red-500/20 rounded-xl text-[10px] text-red-400 hover:text-red-300 font-bold uppercase tracking-wider transition-all"
                 >
-                  Reset To Default
+                  Clear Key
                 </button>
                 <div className="flex items-center gap-2">
                   <button

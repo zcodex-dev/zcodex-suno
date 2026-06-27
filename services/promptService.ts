@@ -1,18 +1,13 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { safeStorage } from "./storageHelper";
 
-// Obfuscated key construction to match App.tsx definitions
-const PART_A = "AIzaSy";
-const PART_B = "AteSlhT7oHod8oKDbtQ9lGsfyB2yWJFGI";
-const BUILT_IN_KEY = PART_A + PART_B;
-
 // Helper to retrieve the API key dynamically from client storage
 const getApiKey = (): string => {
   const stored = safeStorage.getItem('gemini_api_key');
   if (stored && stored.trim() !== "") {
     return stored;
   }
-  return BUILT_IN_KEY;
+  return "";
 };
 
 export const enhanceIdea = async (idea: string): Promise<string> => {
