@@ -1,7 +1,8 @@
+import { safeStorage } from "./storageHelper";
 
 // Static Access Key for the demo
 // Note: Hardcoded keys should not be used in production or shared code.
-const VALID_ACCESS_KEY = process.env.APP_ACCESS_KEY || "DEMO-KEY";
+const VALID_ACCESS_KEY = "DEMO-KEY";
 const STORAGE_ACCESS_KEY = "zcodex_access_token";
 const STORAGE_LIBRARY_KEY = "zcodex_library";
 const STORAGE_PLAYLIST_KEY = "zcodex_playlists";
@@ -27,20 +28,20 @@ export interface SavedPlaylist {
 // --- Access Gate Logic ---
 
 export const checkAccess = (): boolean => {
-  const stored = localStorage.getItem(STORAGE_ACCESS_KEY);
+  const stored = safeStorage.getItem(STORAGE_ACCESS_KEY);
   return stored === VALID_ACCESS_KEY;
 };
 
 export const verifyAndSaveKey = (key: string): boolean => {
   if (key === VALID_ACCESS_KEY) {
-    localStorage.setItem(STORAGE_ACCESS_KEY, key);
+    safeStorage.setItem(STORAGE_ACCESS_KEY, key);
     return true;
   }
   return false;
 };
 
 export const clearAccess = () => {
-  localStorage.removeItem(STORAGE_ACCESS_KEY);
+  safeStorage.removeItem(STORAGE_ACCESS_KEY);
   window.location.reload();
 };
 
@@ -48,7 +49,7 @@ export const clearAccess = () => {
 
 export const getSavedPrompts = (): SavedPrompt[] => {
   try {
-    const raw = localStorage.getItem(STORAGE_LIBRARY_KEY);
+    const raw = safeStorage.getItem(STORAGE_LIBRARY_KEY);
     return raw ? JSON.parse(raw) : [];
   } catch (e) {
     console.error("Failed to parse library", e);
@@ -65,21 +66,21 @@ export const savePromptToLocal = (promptData: Omit<SavedPrompt, 'id' | 'created_
   };
   
   const updated = [newPrompt, ...current];
-  localStorage.setItem(STORAGE_LIBRARY_KEY, JSON.stringify(updated));
+  safeStorage.setItem(STORAGE_LIBRARY_KEY, JSON.stringify(updated));
   return newPrompt;
 };
 
 export const deletePromptFromLocal = (id: string) => {
   const current = getSavedPrompts();
   const updated = current.filter(p => p.id !== id);
-  localStorage.setItem(STORAGE_LIBRARY_KEY, JSON.stringify(updated));
+  safeStorage.setItem(STORAGE_LIBRARY_KEY, JSON.stringify(updated));
 };
 
 // --- Playlist (Groups of Titles) Logic ---
 
 export const getSavedPlaylists = (): SavedPlaylist[] => {
   try {
-    const raw = localStorage.getItem(STORAGE_PLAYLIST_KEY);
+    const raw = safeStorage.getItem(STORAGE_PLAYLIST_KEY);
     return raw ? JSON.parse(raw) : [];
   } catch (e) {
     console.error("Failed to parse playlists", e);
@@ -97,12 +98,12 @@ export const savePlaylistToLocal = (titles: string[], genres: string, isNonstop:
     timestamp: new Date().toISOString()
   };
   const updated = [newPlaylist, ...current];
-  localStorage.setItem(STORAGE_PLAYLIST_KEY, JSON.stringify(updated));
+  safeStorage.setItem(STORAGE_PLAYLIST_KEY, JSON.stringify(updated));
   return newPlaylist;
 };
 
 export const deletePlaylistFromLocal = (id: string) => {
   const current = getSavedPlaylists();
   const updated = current.filter(p => p.id !== id);
-  localStorage.setItem(STORAGE_PLAYLIST_KEY, JSON.stringify(updated));
+  safeStorage.setItem(STORAGE_PLAYLIST_KEY, JSON.stringify(updated));
 };

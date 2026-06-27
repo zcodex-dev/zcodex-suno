@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { safeStorage } from './storageHelper';
 
 // --- DATABASE SETUP INSTRUCTIONS ---
 /*
@@ -30,13 +31,13 @@ import { createClient } from '@supabase/supabase-js';
   using ( auth.uid() = user_id );
 */
 
-// Try to get config from Env Vars first, then LocalStorage
+// Try to get config from Env Vars first, then safeStorage
 const getSupabaseConfig = () => {
   const envUrl = process.env.SUPABASE_URL;
   const envKey = process.env.SUPABASE_ANON_KEY;
   
-  const localUrl = localStorage.getItem('sb_url');
-  const localKey = localStorage.getItem('sb_key');
+  const localUrl = safeStorage.getItem('sb_url');
+  const localKey = safeStorage.getItem('sb_key');
 
   return {
     url: envUrl || localUrl || '',
@@ -55,13 +56,13 @@ export const supabase = createClient(
 
 // Helper to save credentials locally if user inputs them in UI
 export const saveSupabaseConfigLocally = (url: string, key: string) => {
-  localStorage.setItem('sb_url', url);
-  localStorage.setItem('sb_key', key);
+  safeStorage.setItem('sb_url', url);
+  safeStorage.setItem('sb_key', key);
   window.location.reload(); // Reload to re-init client
 };
 
 export const clearSupabaseConfigLocally = () => {
-  localStorage.removeItem('sb_url');
-  localStorage.removeItem('sb_key');
+  safeStorage.removeItem('sb_url');
+  safeStorage.removeItem('sb_key');
   window.location.reload();
 };
